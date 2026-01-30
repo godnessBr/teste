@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design System for Janaina Zago - Designer de Festas
+   Elegant children's party decoration theme with soft pinks, golds, and sage greens
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Cream/warm white backgrounds */
+    --background: 40 33% 98%;
+    --foreground: 30 25% 20%;
+
+    /* Card with soft cream */
+    --card: 40 40% 99%;
+    --card-foreground: 30 25% 20%;
+
+    --popover: 40 40% 99%;
+    --popover-foreground: 30 25% 20%;
+
+    /* Primary: Elegant Gold */
+    --primary: 35 45% 45%;
+    --primary-foreground: 40 40% 99%;
+
+    /* Secondary: Soft Pink */
+    --secondary: 350 60% 95%;
+    --secondary-foreground: 350 40% 35%;
+
+    /* Muted: Soft sage green undertones */
+    --muted: 130 20% 94%;
+    --muted-foreground: 130 15% 40%;
+
+    /* Accent: Rose pink */
+    --accent: 350 50% 88%;
+    --accent-foreground: 350 40% 30%;
+
+    /* Destructive */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 35 30% 88%;
+    --input: 35 30% 88%;
+    --ring: 35 45% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(40 50% 95%) 0%, hsl(350 60% 97%) 50%, hsl(40 40% 98%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(35 50% 55%) 0%, hsl(40 60% 70%) 100%);
+    --gradient-pink: linear-gradient(135deg, hsl(350 60% 90%) 0%, hsl(350 70% 95%) 100%);
+    --gradient-sage: linear-gradient(135deg, hsl(130 25% 88%) 0%, hsl(130 20% 94%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(35 40% 70% / 0.3);
+    --shadow-card: 0 8px 30px -8px hsl(35 30% 60% / 0.2);
+    --shadow-glow: 0 0 40px hsl(350 50% 80% / 0.4);
+
+    /* Sidebar */
+    --sidebar-background: 40 30% 97%;
+    --sidebar-foreground: 30 25% 25%;
+    --sidebar-primary: 35 45% 45%;
+    --sidebar-primary-foreground: 40 40% 99%;
+    --sidebar-accent: 350 50% 94%;
+    --sidebar-accent-foreground: 350 40% 30%;
+    --sidebar-border: 35 30% 90%;
+    --sidebar-ring: 35 45% 50%;
+  }
+
+  .dark {
+    /* Midnight Enchantment Theme */
+    /* Deep Midnight Blue Background */
+    --background: 224 71% 4%;
+    --foreground: 210 40% 98%;
+
+    /* Glassmorphism Card Effect bases */
+    --card: 224 71% 7%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 224 71% 5%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Primary: Luxurious Enchanted Gold */
+    --primary: 48 96% 53%;
+    --primary-foreground: 224 71% 4%;
+
+    /* Secondary: Mystic Purple */
+    --secondary: 265 89% 78%;
+    --secondary-foreground: 224 71% 4%;
+
+    /* Muted: Deep Blue/Grey */
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Accent: Glowing Magenta/Purple */
+    --accent: 280 60% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 48 96% 53%;
+
+    /* Sidebar Dark Mode */
+    --sidebar-background: 224 71% 5%;
+    --sidebar-foreground: 240 5% 96%;
+    --sidebar-primary: 48 96% 53%;
+    --sidebar-primary-foreground: 224 71% 4%;
+    --sidebar-accent: 224 71% 10%;
+    --sidebar-accent-foreground: 240 5% 96%;
+    --sidebar-border: 224 71% 10%;
+    --sidebar-ring: 48 96% 53%;
+
+    /* Dark Mode Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(224 71% 4%) 0%, hsl(224 71% 6%) 50%, hsl(224 71% 8%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(48 96% 53%) 0%, hsl(40 80% 60%) 100%);
+    --gradient-pink: linear-gradient(135deg, hsl(280 60% 20%) 0%, hsl(280 60% 10%) 100%);
+    --gradient-sage: linear-gradient(135deg, hsl(217 33% 15%) 0%, hsl(217 33% 10%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground transition-colors duration-500;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Magical Background Effect for Dark Mode */
+  .dark body {
+    background-image:
+      radial-gradient(circle at 15% 50%, hsl(265 89% 78% / 0.15), transparent 25%),
+      radial-gradient(circle at 85% 30%, hsl(48 96% 53% / 0.1), transparent 25%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-body {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(35 50% 45%) 0%, hsl(40 60% 55%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .bg-gradient-pink {
+    background: var(--gradient-pink);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px hsl(48 96% 53% / 0.5);
+  }
+
+  .dark .text-gradient-gold {
+    filter: drop-shadow(0 0 8px hsl(48 96% 53% / 0.3));
+  }
+}
